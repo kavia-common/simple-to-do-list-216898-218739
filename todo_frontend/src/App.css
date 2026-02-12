@@ -1,104 +1,430 @@
-/* CSS Variables for Theme Management */
+/* Retro theme: neon + CRT + pixel-ish typography (system-safe fallback). */
 :root {
-  /* Light theme colors */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #282c34;
-  --text-secondary: #61dafb;
-  --border-color: #e9ecef;
-  --button-bg: #007bff;
-  --button-text: #ffffff;
-}
+  --bg: #0b1020;
+  --surface: #121a33;
+  --surface-2: #0f1630;
+  --text: #e7f2ff;
+  --muted: rgba(231, 242, 255, 0.7);
+  --border: rgba(231, 242, 255, 0.16);
 
-[data-theme="dark"] {
-  /* Dark theme colors */
-  --bg-primary: #1a1a1a;
-  --bg-secondary: #282c34;
-  --text-primary: #ffffff;
-  --text-secondary: #61dafb;
-  --border-color: #404040;
-  --button-bg: #0056b3;
-  --button-text: #ffffff;
+  --neon-pink: #ff3df2;
+  --neon-cyan: #25f2ff;
+  --neon-yellow: #ffe66d;
+  --ok: #2dff7a;
+  --danger: #ff4d6d;
+
+  --shadow: 0 18px 55px rgba(0, 0, 0, 0.55);
+  --radius: 16px;
 }
 
 .App {
-  text-align: center;
-  background-color: var(--bg-primary);
-  color: var(--text-primary);
   min-height: 100vh;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  color: var(--text);
+  background:
+    radial-gradient(1200px 700px at 12% 10%, rgba(37, 242, 255, 0.16), transparent 55%),
+    radial-gradient(900px 550px at 82% 18%, rgba(255, 61, 242, 0.16), transparent 55%),
+    linear-gradient(180deg, #060914 0%, var(--bg) 60%, #060914 100%);
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+.Shell {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 28px 18px 48px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: var(--bg-secondary);
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
+.Header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 16px;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: var(--text-primary);
-  transition: background-color 0.3s ease;
-  position: relative;
+  margin-bottom: 18px;
 }
 
-.App-link {
-  color: var(--text-secondary);
-  transition: color 0.3s ease;
+.Header-badge {
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: #081018;
+  background: linear-gradient(135deg, var(--neon-cyan), var(--neon-yellow));
+  box-shadow: 0 10px 30px rgba(37, 242, 255, 0.18);
 }
 
-.theme-toggle {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background-color: var(--button-bg);
-  color: var(--button-text);
-  border: none;
-  border-radius: 8px;
-  padding: 10px 20px;
+.Header-title {
+  margin: 0;
+  font-size: 32px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-shadow:
+    0 0 10px rgba(37, 242, 255, 0.25),
+    0 0 22px rgba(255, 61, 242, 0.2);
+}
+
+.Header-subtitle {
+  margin: 6px 0 0;
+  color: var(--muted);
   font-size: 14px;
-  font-weight: 600;
+  line-height: 1.4;
+}
+
+.Header-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  padding: 10px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(18, 26, 51, 0.7);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+  text-transform: uppercase;
+}
+
+.Dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(231, 242, 255, 0.25);
+  box-shadow: 0 0 0 rgba(45, 255, 122, 0);
+}
+
+.Dot[data-on="on"] {
+  background: var(--ok);
+  box-shadow: 0 0 18px rgba(45, 255, 122, 0.65);
+}
+
+.Panel {
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(18, 26, 51, 0.92), rgba(15, 22, 48, 0.92));
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 18px;
+  margin-top: 14px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* subtle scanline effect */
+.Panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.03),
+    rgba(255, 255, 255, 0.03) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+  opacity: 0.5;
+}
+
+.Label {
+  display: block;
+  margin-bottom: 8px;
+  letter-spacing: 0.16em;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.AddRow {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+.Input {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(37, 242, 255, 0.32);
+  background: rgba(8, 12, 26, 0.7);
+  color: var(--text);
+  padding: 12px 12px;
+  font-size: 14px;
+  outline: none;
+  box-shadow: 0 0 0 0 rgba(37, 242, 255, 0);
+}
+
+.Input::placeholder {
+  color: rgba(231, 242, 255, 0.45);
+}
+
+.Input:focus {
+  border-color: rgba(255, 61, 242, 0.52);
+  box-shadow: 0 0 0 3px rgba(255, 61, 242, 0.18);
+}
+
+.Input--small {
+  padding: 10px 10px;
+}
+
+.Button {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: rgba(18, 26, 51, 0.6);
+  color: var(--text);
+  font-weight: 800;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.08s ease, box-shadow 0.15s ease, border-color 0.15s ease;
 }
 
-.theme-toggle:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
-  opacity: 0.9;
+.Button:hover {
+  transform: translateY(-1px);
+  border-color: rgba(37, 242, 255, 0.55);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
 }
 
-.theme-toggle:active {
+.Button:active {
   transform: translateY(0);
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.Button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
 }
 
-/* Responsive design for mobile */
-@media (max-width: 768px) {
-  .theme-toggle {
-    top: 10px;
-    right: 10px;
-    padding: 8px 16px;
-    font-size: 12px;
+.Button--primary {
+  border-color: rgba(255, 61, 242, 0.6);
+  background: linear-gradient(135deg, rgba(255, 61, 242, 0.25), rgba(37, 242, 255, 0.18));
+}
+
+.Button--ok {
+  border-color: rgba(45, 255, 122, 0.55);
+  background: rgba(45, 255, 122, 0.12);
+}
+
+.Button--danger {
+  border-color: rgba(255, 77, 109, 0.6);
+  background: rgba(255, 77, 109, 0.12);
+}
+
+.Filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.Chip {
+  border: 1px solid var(--border);
+  background: rgba(8, 12, 26, 0.35);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-weight: 900;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+
+.Chip.is-active {
+  border-color: rgba(37, 242, 255, 0.6);
+  box-shadow: 0 0 18px rgba(37, 242, 255, 0.18);
+}
+
+.Chip--ghost {
+  opacity: 0.9;
+}
+
+.Alert {
+  margin-top: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 77, 109, 0.55);
+  background: rgba(255, 77, 109, 0.12);
+  padding: 10px 12px;
+  color: rgba(255, 220, 228, 0.95);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  position: relative;
+  z-index: 1;
+}
+
+.ListHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.ListHeader-left {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.Kicker {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.Count {
+  font-size: 12px;
+  font-weight: 900;
+  padding: 6px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(8, 12, 26, 0.35);
+}
+
+.List {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+
+.Item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(231, 242, 255, 0.14);
+  background: rgba(8, 12, 26, 0.35);
+}
+
+.Item.is-complete {
+  border-color: rgba(45, 255, 122, 0.35);
+  background: rgba(45, 255, 122, 0.06);
+}
+
+.Check {
+  width: 28px;
+  height: 28px;
+  border-radius: 10px;
+  border: 1px solid rgba(37, 242, 255, 0.4);
+  background: rgba(8, 12, 26, 0.5);
+  color: var(--text);
+  font-weight: 900;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.Item.is-complete .Check {
+  border-color: rgba(45, 255, 122, 0.55);
+  box-shadow: 0 0 18px rgba(45, 255, 122, 0.15);
+}
+
+.Item-main {
+  min-width: 0;
+}
+
+.Title {
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.Item.is-complete .Title {
+  opacity: 0.78;
+  text-decoration: line-through;
+}
+
+.Meta {
+  margin-top: 6px;
+}
+
+.Tag {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 8px;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: rgba(18, 26, 51, 0.35);
+}
+
+.Item-actions {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.EditRow {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+}
+
+.Empty {
+  padding: 20px 10px;
+  text-align: center;
+  color: var(--muted);
+  position: relative;
+  z-index: 1;
+}
+
+.Empty-title {
+  margin: 0;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  color: rgba(231, 242, 255, 0.88);
+}
+
+.Empty-subtitle {
+  margin: 8px 0 0;
+  font-size: 13px;
+}
+
+.Footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 12px;
+  flex-wrap: wrap;
+}
+
+.Code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+  color: rgba(231, 242, 255, 0.92);
+}
+
+@media (max-width: 720px) {
+  .Header {
+    grid-template-columns: 1fr;
+  }
+  .Header-status {
+    justify-self: start;
+  }
+  .AddRow {
+    grid-template-columns: 1fr;
+  }
+  .Item {
+    grid-template-columns: auto 1fr;
+    grid-template-rows: auto auto;
+  }
+  .Item-actions {
+    grid-column: 1 / -1;
+    justify-content: flex-end;
   }
 }
